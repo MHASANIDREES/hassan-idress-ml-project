@@ -1,0 +1,19 @@
+Dataset: Bank Customer Churn (Churn_Modelling.csv)
+Source: Kaggle - https://www.kaggle.com/datasets/adammaus/predicting-churn-for-bank-customers
+(The same file is also published on Kaggle as "shrutimechlearn/churn-modelling".)
+
+Rows: 10,000 (one row per bank customer)
+Columns: 14
+  - 3 identifier columns (removed before modelling): RowNumber, CustomerId, Surname
+  - 10 input features: CreditScore, Geography, Gender, Age, Tenure, Balance,
+    NumOfProducts, HasCrCard, IsActiveMember, EstimatedSalary
+  - 1 target: Exited (1 = customer left the bank, 0 = stayed)
+
+Problem type: binary classification
+Class balance: about 79.6% stayed, 20.4% churned (imbalanced)
+Missing values: none
+Duplicate rows: none
+
+Engineered features (created in the notebook):
+  - HasZeroBalance = 1 if Balance == 0
+  - BalanceSalaryRatio = log(1 + Balance / (EstimatedSalary + 1))
